@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>The Reef Counter</title>
+<style>
+
+    body {
+
+      margin: 0;
+
+      /*background: url('Unit-Count-8K-TV-Screen-2b.jpg') no-repeat center center fixed;*/
+
+      background-size: cover;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      height: 100vh;
+
+      color: black;
+
+      font-family: 'Montserrat', sans-serif;
+
+    }
+ 
+    #counter {
+
+      font-size: 200pt;
+
+      font-weight: bold; color: #ffffff;
+
+      /*text-shadow: 4px 4px 20px rgba(255,255,255,0.4);*/ /* Optional: light glow for readability */
+
+    }
+</style>
+</head>
+<body>
+<div id="counter"></div>
+ 
+  <script>
+
+    // Configurable settings
+
+    const startNumber = 16269;
+
+    const startDate = new Date("2025-08-06"); // Update when you deploy
+
+    const incrementEveryNDays = 3;
+ 
+    // Calculate today's count
+
+    const today = new Date();
+
+    const diffTime = Math.abs(today - startDate);
+
+    const diffDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+
+    const increments = Math.floor(diffDays / incrementEveryNDays);
+
+    const currentCount = startNumber + increments;
+ 
+    // Format number with commas
+
+    const formatted = currentCount.toLocaleString();
+ 
+    // Display
+
+    document.getElementById('counter').innerText = formatted;
+</script>
+</body>
+</html>
+
+ 
